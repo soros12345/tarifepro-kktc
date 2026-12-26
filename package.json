@@ -1,0 +1,48 @@
+{
+  "name": "tarifepro-kktc",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts --production",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "npm run lint && npm run build:sites",
+    "postbuild:sites": "node --import tsx scripts/check-v25.ts && node scripts/test-v26.mjs && node --import tsx scripts/check-v27.ts && node --import tsx scripts/check-v28.ts && node --import tsx scripts/check-v29.ts && node --import tsx scripts/check-v30.ts && node --import tsx scripts/check-v31.ts && node --import tsx scripts/check-audit.ts && node --import tsx scripts/check-v34.ts && node --import tsx scripts/check-v35.ts && node --import tsx scripts/check-v36.ts && node --import tsx scripts/check-v37.ts && node --import tsx scripts/check-v38.ts && node --import tsx scripts/check-v42.ts && node --import tsx scripts/check-v43.ts && node --import tsx scripts/check-v46.ts && node --import tsx scripts/check-v50.ts && node --import tsx scripts/check-v51.ts && node --import tsx scripts/check-v513.ts && node --import tsx scripts/check-v514.ts && node --import tsx scripts/check-v515.ts && node --import tsx scripts/check-v52.ts && node --import tsx scripts/check-v53.ts && node --import tsx scripts/check-v63.ts && node --import tsx scripts/check-v64.ts && node --import tsx scripts/check-v65.ts && node --import tsx scripts/check-v66.ts && node --import tsx scripts/check-v661.ts && node --import tsx scripts/check-v671.ts && node --import tsx scripts/check-v672.ts && node --import tsx scripts/check-v76.ts && node --import tsx scripts/check-v761.ts && node --import tsx scripts/check-v762.ts && node --import tsx scripts/check-batch25.ts",
+    "build:sites": "vite build && node scripts/build-worker.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/tur": "^1.0.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "read-excel-file": "^6.0.3",
+    "tesseract.js": "^6.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

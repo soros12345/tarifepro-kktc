@@ -1,0 +1,49 @@
+import {Law762} from './Law762'
+import {useMemo,useState} from 'react'
+import {candidates672,evidenceIssues672,sources672,type Evidence672,type Scan672} from './utils/law672'
+import {changes,type Law} from './utils/law31'
+import {writeSlot,role,demo} from './utils/cloud'
+import type {Edition} from './utils/tariffEdition'
+import type {TariffItem} from './types/tariff'
+type Review=Evidence672&{reviewedAt:string}
+export type History672={at:string;checked:number;ok:number;added:number}
+const field='w-full rounded-lg border bg-white p-2 text-slate-900'
+const button='rounded-lg border px-3 py-2 disabled:opacity-50'
+const empty:Evidence672={article:'',page:1,quote:'',effect:'',oldValue:'',newValue:'',scope:'',from:'',until:'',codes:[]}
+export function Law672({laws,states,history,items,editions,update,openDrafts,openHistory}:{laws:Law[];states:Scan672;history:History672[];items:TariffItem[];editions:Edition[];update:(d:Law)=>void;openDrafts:()=>void;openHistory:()=>void}){
+ const [id,select]=useState(''),[old,baseline]=useState(''),[e,set]=useState<Evidence672>(empty),[msg,note]=useState(''),[busy,wait]=useState(false),[filter,search]=useState('')
+ const d=laws.find(x=>x.id===id),before=laws.find(x=>x.id===old)
+ const candidates=useMemo(()=>d?candidates672(d):[],[d])
+ const diffs=useMemo(()=>d&&before&&d.id!==before.id?changes(before.pages.join('\n'),d.pages.join('\n')):[],[d,before])
+ const coverage=useMemo(()=>e.codes.filter(c=>/^\d{2}(\d{2}){0,5}$/.test(c)).length?items.filter(i=>e.codes.some(c=>/^\d{2}(\d{2}){0,5}$/.test(c)&&i.rawCode.startsWith(c))):[],[e.codes,items])
+ const issues=d?evidenceIssues672(d,e):[]
+ const admin=role==='admin'&&!demo
+ async function save(){
+  if(!d||!admin||issues.length||busy)return
+  if(!confirm('Metni, madde/sayfayı, eski ve yeni hükmü, kapsamı ve yürürlük tarihini aslıyla karşılaştırdınız mı? Vergi oranları ve belge onay durumu değişmez.'))return
+  wait(true);note('')
+  try{const review:Review={...e,reviewedAt:new Date().toISOString()},next:Law={...d,evidence672:[...(d.evidence672||[]),review]};await writeSlot(d.id,d.title,next);update(next);note('Dayanak teyidi kaydedildi. Aktif vergi cetvelleri değişmedi.');set(empty)}catch{note('Kayıt başarısız; arşivi yenileyip tekrar deneyin.')}finally{wait(false)}
+ }
+ return <div className="space-y-4">
+ <Law762 laws={laws} items={items} editions={editions}/>
+ <section className="rounded-xl border p-4 space-y-3"><h2 className="text-lg font-bold">V67.2 · Merkezi Mevzuat Takip ve Doğrulama Merkezi</h2>
+ <p>Bağlantı taraması günlük işler; PDF metni açık oturumda okunur. Kaynak değişikliği bir inceleme işaretidir, yürürlük veya vergi oranı kanıtı değildir. GBS giriş gerektiren verileri ve kurum sayfalarının tüm alt sayfalarını otomatik okumaz. Diğer kurumların dönüşümlü erişim takibi Yürürlük ve etki sekmesindedir.</p>
+ <div className="grid gap-2 sm:grid-cols-3">{[['Takip sayfası',sources672.length],['PDF bulundu',Object.values(states).filter(s=>s.state==='ok').length],['Eksik / henüz taranmadı',sources672.length-Object.values(states).filter(s=>s.state==='ok').length]].map(([label,n])=><div key={label} className="rounded-lg bg-slate-100 p-3 text-slate-900"><div className="text-sm">{label}</div><b className="text-xl">{n}</b></div>)}</div>
+ <div className="overflow-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b"><th className="p-2">Resmî kaynak</th><th>Son tarama</th><th>Sonuç</th><th>Bağlantı farkı</th></tr></thead><tbody>{sources672.map(s=>{const v=states[s.id];return <tr key={s.id} className="border-b"><td className="p-2"><a className="font-semibold underline" href={s.url} target="_blank" rel="noreferrer">{s.name}</a><div>{s.scope}</div></td><td>{v?.checked?new Date(v.checked).toLocaleString('tr-TR',{timeZone:'Asia/Nicosia'}):'Henüz yok'}</td><td>{v?.state==='ok'?v.count+' PDF':v?.state==='empty'?'Kısmi · PDF yok':v?.state==='error'?'Erişim belirsiz':'Bekliyor'}<div>{v?.detail}</div></td><td>{v?('+'+v.added+' / −'+v.removed):'—'}{v?.changeAt&&<div>İncelenecek değişiklik</div>}</td></tr>})}</tbody></table></div>
+ <details><summary>Son 30 tarama</summary>{history.length?history.map((h,i)=><p key={i}>{h.at} · {h.ok}/{h.checked} PDF kaynağı · {h.added} yeni kayıt</p>):<p>V67.2 tarama geçmişi henüz oluşmadı.</p>}</details>
+ <div className="flex flex-wrap gap-2"><button className={button} onClick={openDrafts}>PDF kuyruğunu ve sürümleri aç</button><button className={button} onClick={openHistory}>Tarihli beyan hesaplamasını aç</button></div></section>
+ <section className="rounded-xl border p-4 space-y-2"><h2 className="font-bold">V70 · Araç mevzuatı doğrulama kuyruğu</h2><p className="text-sm">Kaynak adayları: yeni oran veya yürürlük onayı değildir. Resmî Gazete zincirini kontrol edip PDF arşivine taslak olarak alın.</p><div className="grid gap-2 md:grid-cols-2">{[['A.E. 938/2026 · Araç FİF (Resmî Gazete 193)','https://basimevi.gov.ct.tr/'],['A.E. 599/2026 · Bandrol (Resmî Gazete 126)','https://basimevi.gov.ct.tr/'],['KDV oranları · 29.04.2026 metni','https://mevzuat.gov.ct.tr/Portals/48/2025%20Yl%20Katma%20Deger%20Vergisi%20Oranlar%20Tuzugu%2029_04_2026.pdf'],['Araç yaş tüzüğü · eski birleştirilmiş metin','https://mevzuat.gov.ct.tr/Portals/48/MOTORLU%20TASIT%20ARACLARI%20YAS%20SINIRLANDIRILMASI%20TUZUGU%20%281%29.pdf'],['İkincil araştırma · Mevzuat Kıbrıs (oranları etkinleştirmez)','https://mevzuatkibris.com/arac/ithal-arac-vergisi-hesaplayici']].map(([label,url])=><a key={label} href={url} className="rounded-lg border p-3 underline" target="_blank" rel="noreferrer">{label}</a>)}</div></section>
+ <section className="rounded-xl border p-4 space-y-3"><h2 className="font-bold text-lg">Madde farkları ve GTİP etki teyidi</h2>
+ <div className="grid gap-2 md:grid-cols-2"><label>Önceki belge<select className={field} value={old} onChange={x=>baseline(x.target.value)}><option value="">Seçin</option>{laws.map(x=><option key={x.id} value={x.id}>{x.title} · {x.from||'tarih yok'}</option>)}</select></label><label>İncelenen belge<select className={field} value={id} onChange={x=>{select(x.target.value);set(empty);note('')}}><option value="">Seçin</option>{laws.map(x=><option key={x.id} value={x.id}>{x.pending?'Taslak · ':''}{x.title} · {x.from||'tarih yok'}</option>)}</select></label></div>
+ {before&&d&&before.id!==d.id&&<details open><summary>{diffs.length} madde farkı · OCR kontrolü gerekli</summary>{diffs.slice(0,100).map(x=><article key={x.k} className="border-t py-2"><b>{x.k}</b><div className="grid gap-2 md:grid-cols-2"><p className="bg-red-50 text-red-950 p-2 break-words">{x.a||'Önceki metinde yok'}</p><p className="bg-green-50 text-green-950 p-2 break-words">{x.b||'Yeni metinde yok'}</p></div></article>)}</details>}
+ {d&&<><a className="underline" href={d.url} target="_blank" rel="noreferrer">Resmî belgeyi aç</a><p>Belge SHA-256: <span className="break-all">{d.digest||'Eski kayıtta özet yok'}</span></p>
+ <details open><summary>{candidates.length} metin bölümü · vergi ve izin sinyalleri (aday)</summary><input className={field} placeholder="Madde veya metin ara" value={filter} onChange={x=>search(x.target.value)}/><div className="max-h-72 overflow-auto">{candidates.filter(x=>(x.article+' '+x.text).toLocaleLowerCase('tr').includes(filter.toLocaleLowerCase('tr'))).map((p,i)=><article key={i} className="border-t py-2"><b>Sayfa {p.page} · {p.article} · {p.tags.join(', ')}</b><p>{p.text}</p><div>GTİP adayları: {p.codes.join(', ')||'Belirlenmedi'}</div>{admin&&<button className={button} onClick={()=>set({...empty,article:p.article,page:p.page,quote:p.text.trim().slice(0,240),codes:p.codes,from:d.from,until:d.until})}>Teyit formuna al</button>}</article>)}</div></details>
+ {admin&&<fieldset disabled={busy} className="space-y-2 border rounded-lg p-3"><legend className="font-semibold">Madde bazlı insan teyidi</legend>
+ <div className="grid gap-2 md:grid-cols-2">{([['article','Madde / cetvel'],['scope','Ürün, menşe, rejim / istisna kapsamı'],['effect','Etki / vergi türü ve matrah'],['oldValue','Eski hüküm'],['newValue','Yeni hüküm'],['from','Yürürlük başlangıcı'],['until','Yürürlük sonu (varsa)']] as const).map(([k,label])=><label key={k}>{label}<input className={field} type={k==='from'||k==='until'?'date':'text'} value={e[k]} onChange={x=>set({...e,[k]:x.target.value})}/></label>)}</div>
+ <label>Sayfa<input className={field} type="number" min={1} max={d.pages.length} value={e.page} onChange={x=>set({...e,page:Number(x.target.value)})}/></label><label>Kaynak metninden alıntı<textarea className={field} value={e.quote} onChange={x=>set({...e,quote:x.target.value})}/></label>
+ <label>GTİP önekleri (virgül ile)<input className={field} value={e.codes.join(',')} onChange={x=>set({...e,codes:x.target.value.replace(/[. ]/g,'').split(',')})}/></label>
+ <p>{coverage.length} tarife satırı eşleşiyor; kapsam kesinleşmiş değildir. {coverage.slice(0,10).map(i=>i.gtip).join(', ')}</p>
+ <ul className="text-amber-800">{issues.map(x=><li key={x}>{x}</li>)}</ul><button className={button} disabled={!!issues.length||busy} onClick={save}>Dayanağı teyit et ve kaydet</button><p role="status">{msg}</p></fieldset>}
+ <h3 className="font-semibold">Kaydedilmiş madde teyitleri</h3>{!!d.evidence672?.length&&<button className={button} onClick={()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({title:d.title,url:d.url,digest:d.digest,evidence:d.evidence672},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='mevzuat-dayanak-teyidi.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)}}>Dayanak raporunu indir (JSON)</button>}{(d.evidence672||[]).map((r,i)=><details key={i}><summary>{r.article} · s. {r.page} · {r.from} · {r.reviewedAt}</summary><p>{r.quote}</p><p>{r.effect} · {r.oldValue} → {r.newValue}</p><p>{r.scope} · {r.codes.join(', ')} · {r.until||'Son tarih belirtilmedi'}</p></details>)}</>}
+ </section></div>
+}

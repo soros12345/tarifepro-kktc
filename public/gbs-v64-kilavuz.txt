@@ -1,0 +1,21 @@
+TARIFEPRO V64 – YEREL GBS AKTARIM YARDIMCISI
+
+1. TarifePro'da beyanı ve iç onayı tamamlayın. V64 paketini ve eşleme şablonunu indirin. Dosyalar isteniyorsa belge kopyalarını ekle seçeneğini açıkça işaretleyin.
+2. Dosyaları size ait, erişimi sınırlı bir Windows klasöründe tutun. Paket, kişisel/ticari veri ve seçilirse belge içeriği barındırır. Buluta veya başka kişilere göndermeyin.
+3. Node.js LTS ve npm kuruluysa gbs-v64-kurulum.bat dosyasını çalıştırın. Playwright ve Chromium indirilecektir. Bu adım GBS açmaz.
+4. TarifePro-V64-esleme.json dosyasını GBS'nin yetkili test/çalışma ekranına göre düzenleyin. Seçicileri tahmin etmeyin. Eşleme dosyası paket değerlerini değiştirmez. Otomatik seçici üretimi yoktur.
+   - groups/header: başlık alanları. Her alan için doğrulanan CSS selector, action ve verified:true girilir.
+   - templates: line (kalem), document (belge), permit (izin). rowSelector, tek satırın/kartın CSS kapsayıcısıdır; her alan seçicisi o satır içinde benzersiz olmalıdır.
+   - addRowSelector isteğe bağlıdır. Yalnız boş satır açan, type=button türünde GBS düğmesi kullanılmalı; doğru kayıt ve düğme kullanıcı tarafından doğrulanır. Tescil/kaydet/gönder düğmesi kullanılmaz. Güvenli düğme bulunamazsa satırları kendiniz açın.
+   - action: fill (metin, sayı, tarih), select (HTML select), check (checkbox), compare (salt okuma karşılaştırması), upload (input type=file), skip (elle tamamlanacak/uygulanamaz).
+   - select için GBS'deki gerçek option value ile paket değeri farklıysa codeMap sözlüğünde kaynak değeri gerçek GBS koduna açıkça eşleyin; sadece kodlu alanlar dönüşebilir. Belge kodu için kaynak değer belge kategorisidir (invoice, packing_list, origin, transport vb.); codeMap içinde her kategori gerçek GBS koduna açıkça eşlenmelidir. Tekil belge farklı kod gerektiriyorsa codeByGroup nesnesinde doc:<belge kimliği> anahtarına teyitli kod girilebilir. Vergi/hesaplanan alan ve sistem tarihleri compare veya skip olmalıdır.
+   - Dosya alanı için upload, verified:true ve gerçek input type=file seçicisi gerekir. Paket dosya içermiyorsa upload çalışmaz. SHA-256/uzunluk uyuşmayan dosya reddedilir.
+   - Bilinmeyen/uygulanamayan alanları skip bırakın. Araç bu alanları raporda atlandı olarak gösterir. Belge yüklemeyi GBS kabul etmiş sayılmaz.
+5. Komut isteminde:
+   node gbs-v64-local.mjs TarifePro-V64-paket.json TarifePro-V64-esleme.json
+   Yetkili GBS formunun HTTPS adresini girin (sorgu/URL parçası yok). GBS oturumunu kendiniz açın, doğru taslağı seçin. 'alanlar' komutu, yalnız form alanı kimliklerini (değerleri değil) yerel JSON'a çıkarır; eşleme için kullanılabilir. Araç parola/OTP okumaz veya kaydetmez.
+6. GBS'de ilgili ekranı açıp header/line/document/permit komutunu seçin. Eşleme ve satır sayıları doğrulanır. Boş satır ekleme için EKLE, veri girişi için AKTAR ve belge yükleme için BELGE onayı ayrı istenir. Site girilen alanları otomatik kaydedebilir veya belgeleri yükleyebilir. İşlem öncesi yetkinizi, hedef kaydı ve eşlemeleri doğrulayın.
+7. Fark, beklenmedik gezinme veya hata durumunda araç durur, otomatik tekrar yapmaz. Kısmi aktarım olabilir; elle inceleyin. Başarısız gruba tekrar başlamadan önce mevcut satır/dosya durumunu kontrol edin.
+8. Araç tescil, gönderme veya onay düğmesine basmaz. Nihai GBS kontrolünüz ve resmî işlemler size aittir. Çıkışta sadece alan durumlarını içeren yerel rapor üretilir; TarifePro V64 panelinde açılabilir. Rapor resmî kabul/tescil kanıtı değildir.
+
+SINIRLAR: Gerçek GBS DOM'u, belge formatı, kodları, iframe/yeni pencere, özel bileşenleri veya canlı tescil akışı henüz doğrulanmamıştır. Araç standart HTML kontrollerini destekler; özel alanlar elle aktarılır. GBS'nin kabul ettiği dosya biçimleri ve boyutları yerinde doğrulanmalıdır. TarifePro mevcut saklanan PDF/JPG/PNG/WebP kopyalarını paketler, orijinal dosyanın birebir aynısı olmayabilir.

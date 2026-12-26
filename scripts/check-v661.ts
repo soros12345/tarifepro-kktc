@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {NAV_ITEMS,WORKSPACE_GROUPS,searchModules} from '../src/components/TopBar'
+assert.equal(WORKSPACE_GROUPS.length,4)
+const ids=WORKSPACE_GROUPS.flatMap(g=>g.modules)
+assert.equal(ids.length,39)
+assert.equal(new Set(ids).size,39)
+assert.deepEqual([...ids].sort(),NAV_ITEMS.map(n=>n.id).sort())
+assert.equal(searchModules('').length,39)
+const app=readFileSync('src/App.tsx','utf8')
+const declaration=readFileSync('src/components/DeclarationModule.tsx','utf8')
+const css=readFileSync('src/index.css','utf8')
+const top=readFileSync('src/components/TopBar.tsx','utf8')
+assert(app.includes("useState<AppModuleId>(() => 'declaration')"))
+assert(declaration.includes('const [guided,setGuided]=useState(demo)'))
+assert(declaration.includes("if(key==='guide66'){setGuided(true)"))
+assert(top.includes("workflow('guide66')"))
+assert(top.includes("workflow('gbs64')"))
+assert(top.includes('aria-label="Modüle git"'))
+assert(css.includes('.tp-shell {padding-left:0!important;}'))
+assert(declaration.includes('gbsReady52=approved&&!specialWork&&!gbs52.length'))
+console.log('V66.1 OK · 4 kurumsal menü grubu, 39 benzersiz modül, uzman açılışı, isteğe bağlı rehber, GBS onay kilidi')

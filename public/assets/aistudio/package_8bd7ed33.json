@@ -1,0 +1,28 @@
+{
+  "name": "gbs-playwright-integration",
+  "version": "1.0.0",
+  "description": "KKTC Gümrük Bilgi Sistemi (gbs.gov.ct.tr) Playwright Entegrasyon ve Otomasyon Servisi",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "cli": "node src/cli.js",
+    "test-login": "node src/cli.js --action login",
+    "test-upload": "node src/cli.js --action upload --file data/sample-declaration.json"
+  },
+  "keywords": [
+    "gbs",
+    "kktc",
+    "gumruk",
+    "playwright",
+    "rpa",
+    "automation",
+    "primefaces"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "playwright": "^1.49.1"
+  }
+}
