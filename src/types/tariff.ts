@@ -43,7 +43,32 @@ export type AppModuleId =
   | 'dossiers'
   | 'ledger'
   | 'accounting_export'
-  | 'gbs_portal';
+  | 'gbs_portal'
+  | 'user_profile'
+  | 'notification'
+  | 'payment_gateway'
+  | 'transit_procedures'
+  | 'sanctions_screening'
+  | 'rules_of_origin'
+  | 'multi_tenant'
+  | 'document_archive'
+  | 'cost_profitability'
+  | 'report_center'
+  | 'fx_rate_center'
+  | 'alert_center'
+  | 'access_control'
+  | 'pwa_support'
+  | 'quality_ci'
+  | 'api_gateway'
+  | 'legislation_archive'
+  | 'tariff_compare'
+  | 'origin_preference'
+  | 'bans_restrictions'
+  | 'tax_base_calculator'
+  | 'document_requirements'
+  | 'risk_audit'
+  | 'tariff_updates'
+  | 'legislation_search';
 
 export interface TariffSection {
   id: string;
