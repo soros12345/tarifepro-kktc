@@ -1,6 +1,6 @@
 import {useState,useEffect} from 'react'
 export type Entry={slot:string,rev:string,label:string,changed:string}
-export const demo=new URLSearchParams(location.search).get('demo')==='1'
+export const demo=new URLSearchParams(location.search).get('demo')==='1'||(typeof import.meta!=='undefined'&&import.meta.env?.DEV)
 const versions=new Map<string,string>(),pending=new Map<string,Promise<void>>(),errors=new Set<string>(),unread=new Set<string>()
 let indexLoaded=false
 export let entries:Entry[]=[],message=demo?'Örnek ortam · sunucuya yazılmaz':'Bağlanıyor'

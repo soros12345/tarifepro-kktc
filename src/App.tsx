@@ -48,6 +48,31 @@ import { TaxCalculatorModule } from './components/TaxCalculatorModule';
 import { TopBar } from './components/TopBar';
 import { ValuationRiskModule } from './components/ValuationRiskModule';
 import { VesselManifestBoardModule } from './components/VesselManifestBoardModule';
+import { UserProfileModule } from './components/UserProfileModule';
+import { NotificationModule } from './components/NotificationModule';
+import { PaymentGatewayModule } from './components/PaymentGatewayModule';
+import { TransitProceduresModule } from './components/TransitProceduresModule';
+import { SanctionsScreeningModule } from './components/SanctionsScreeningModule';
+import { RulesOfOriginModule } from './components/RulesOfOriginModule';
+import { MultiTenantModule } from './components/MultiTenantModule';
+import { DocumentArchiveModule } from './components/DocumentArchiveModule';
+import { CostProfitabilityModule } from './components/CostProfitabilityModule';
+import { ReportCenterModule } from './components/ReportCenterModule';
+import { FxRateCenterModule } from './components/FxRateCenterModule';
+import { AlertCenterModule } from './components/AlertCenterModule';
+import { AccessControlModule } from './components/AccessControlModule';
+import { PwaSupportModule } from './components/PwaSupportModule';
+import { QualityCiModule } from './components/QualityCiModule';
+import { ApiGatewayModule } from './components/ApiGatewayModule';
+import { LegislationArchiveModule } from './components/LegislationArchiveModule';
+import { TariffCompareModule } from './components/TariffCompareModule';
+import { OriginPreferenceModule } from './components/OriginPreferenceModule';
+import { BansRestrictionsModule } from './components/BansRestrictionsModule';
+import { TaxBaseCalculatorModule } from './components/TaxBaseCalculatorModule';
+import { DocumentRequirementsModule } from './components/DocumentRequirementsModule';
+import { RiskAuditModule } from './components/RiskAuditModule';
+import { TariffUpdatesModule } from './components/TariffUpdatesModule';
+import { LegislationSearchModule } from './components/LegislationSearchModule';
 import { INITIAL_CLIENTS, INITIAL_DOSSIERS, INITIAL_TRANSACTIONS } from './data/mockDossiers';
 import { TGTC_BUILTIN_ITEMS } from './data/tgtcItems';
 import { ClientLedgerAccount, CustomsDossier, LedgerTransaction } from './types/dossier';
@@ -648,6 +673,156 @@ export default function App() {
               onImportDossier={handleCreateDossier}
               onOpenDossiers={() => setActiveModule('dossiers')}
             />
+          </div>
+        )}
+
+        {activeModule === 'user_profile' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <UserProfileModule />
+          </div>
+        )}
+
+        {activeModule === 'notification' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <NotificationModule />
+          </div>
+        )}
+
+        {activeModule === 'payment_gateway' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <PaymentGatewayModule />
+          </div>
+        )}
+
+        {activeModule === 'transit_procedures' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <TransitProceduresModule />
+          </div>
+        )}
+
+        {activeModule === 'sanctions_screening' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <SanctionsScreeningModule />
+          </div>
+        )}
+
+        {activeModule === 'rules_of_origin' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <RulesOfOriginModule />
+          </div>
+        )}
+
+        {activeModule === 'multi_tenant' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <MultiTenantModule />
+          </div>
+        )}
+
+        {activeModule === 'document_archive' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <DocumentArchiveModule />
+          </div>
+        )}
+
+        {activeModule === 'cost_profitability' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <CostProfitabilityModule />
+          </div>
+        )}
+
+        {activeModule === 'report_center' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <ReportCenterModule />
+          </div>
+        )}
+
+        {activeModule === 'fx_rate_center' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <FxRateCenterModule />
+          </div>
+        )}
+
+        {activeModule === 'alert_center' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <AlertCenterModule />
+          </div>
+        )}
+
+        {activeModule === 'access_control' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <AccessControlModule />
+          </div>
+        )}
+
+        {activeModule === 'pwa_support' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <PwaSupportModule />
+          </div>
+        )}
+
+        {activeModule === 'quality_ci' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <QualityCiModule />
+          </div>
+        )}
+
+        {activeModule === 'api_gateway' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <ApiGatewayModule />
+          </div>
+        )}
+
+        {activeModule === 'legislation_archive' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <LegislationArchiveModule />
+          </div>
+        )}
+
+        {activeModule === 'tariff_compare' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <TariffCompareModule />
+          </div>
+        )}
+
+        {activeModule === 'origin_preference' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <OriginPreferenceModule />
+          </div>
+        )}
+
+        {activeModule === 'bans_restrictions' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <BansRestrictionsModule />
+          </div>
+        )}
+
+        {activeModule === 'tax_base_calculator' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <TaxBaseCalculatorModule />
+          </div>
+        )}
+
+        {activeModule === 'document_requirements' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <DocumentRequirementsModule />
+          </div>
+        )}
+
+        {activeModule === 'risk_audit' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <RiskAuditModule />
+          </div>
+        )}
+
+        {activeModule === 'tariff_updates' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <TariffUpdatesModule />
+          </div>
+        )}
+
+        {activeModule === 'legislation_search' && (
+          <div className="mx-auto max-w-[1600px] p-4 sm:p-6">
+            <LegislationSearchModule />
           </div>
         )}
 
